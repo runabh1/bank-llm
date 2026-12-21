@@ -235,8 +235,8 @@ async def chat(request: ChatRequest, req: Request):
             cached = True
             logger.info(f"Serving cached answer with {len(sources)} sources")
         else:
-            # Run full RAG pipeline
-            result = ask(query)
+            # Run full RAG pipeline in a worker thread so it doesn't block the event loop
+            result = await asyncio.to_thread(ask, query)
             answer = result["answer"]
             sources = result["sources"]
             chunks_found = result["chunks_found"]

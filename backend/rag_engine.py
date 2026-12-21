@@ -4,6 +4,7 @@ Retrieves relevant document chunks and generates grounded answers using local LL
 Ensures no hallucination — answers only from retrieved context.
 """
 
+from functools import lru_cache
 import logging
 from typing import Optional
 from langchain_ollama import OllamaEmbeddings, OllamaLLM
@@ -24,14 +25,15 @@ logger = logging.getLogger(__name__)
 
 # ─── LLM Setup ────────────────────────────────────────────────────────────────
 
+@lru_cache(maxsize=1)
 def get_llm():
     return OllamaLLM(
         model=LLM_MODEL,
         base_url=OLLAMA_BASE_URL,
-        temperature=0.1,       # Low temperature = more deterministic, less creative
+        temperature=0.0,       # Zero temperature = deterministic, no hallucination
         top_p=0.9,
         repeat_penalty=1.1,
-        num_predict=2048,       # Enough room for detailed answers with citations
+        num_predict=768,        # Concise, fast answers with citations
     )
 
 

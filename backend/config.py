@@ -18,7 +18,7 @@ for d in [CIRCULARS_DIR, VECTOR_DB_DIR, LOGS_DIR]:
 
 # ─── Ollama / LLM Settings ────────────────────────────────────────────────────
 OLLAMA_BASE_URL = "http://localhost:11434"
-LLM_MODEL = "llama3.2"          # Change to "mistral" or "llama3.1:8b" etc.
+LLM_MODEL = "gemma3:4b"          # Change to "mistral" or "llama3.1:8b" etc.
 EMBED_MODEL = "nomic-embed-text" # Local embedding model via Ollama
 
 # ─── ChromaDB Settings ────────────────────────────────────────────────────────
@@ -28,8 +28,8 @@ CHROMA_COLLECTION_EXTERNAL = "regulatory_docs"   # RBI / NABARD / SEBI docs
 # ─── RAG Settings ─────────────────────────────────────────────────────────────
 CHUNK_SIZE = 1000           # Characters per chunk (larger = more context per chunk)
 CHUNK_OVERLAP = 200         # Overlap between chunks (prevents splitting key info)
-TOP_K_RESULTS = 8           # Number of chunks to retrieve per query
-MIN_SIMILARITY_SCORE = 0.10 # Low threshold — let more chunks through for LLM to evaluate
+TOP_K_RESULTS = 4           # Number of chunks to retrieve per query (faster + more focused)
+MIN_SIMILARITY_SCORE = 0.35 # Filter out irrelevant chunks to prevent hallucination & speed up LLM
 
 # ─── Security & Rate Limiting ────────────────────────────────────────────────
 ENABLE_RATE_LIMITING = True
